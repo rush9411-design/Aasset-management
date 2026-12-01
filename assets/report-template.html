@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>운용사 선정 동향 | {{조회기간}}</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+      color: #f3efe5;
+      background: #080f1d;
+      line-height: 1.5;
+    }
+
+    * { box-sizing: border-box; }
+    body, p { margin: 0; }
+    a { color: #f2d39a; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #f2d39a; outline-offset: .2em; }
+
+    .report {
+      width: min(76rem, calc(100% - clamp(.85rem, 4vw, 3.25rem)));
+      margin: clamp(.5rem, 2vw, 1.75rem) auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(.5rem, 2vw, 1.75rem);
+      container-type: inline-size;
+    }
+
+    .report-page {
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      gap: 2cqw;
+      min-width: 0;
+      padding: 3.2cqw 4cqw 2.8cqw;
+      border: 1px solid #344761;
+      background: linear-gradient(135deg, #13233a, #101c30 65%, #0e192a);
+      font-size: clamp(.52rem, 1.42cqw, 1.08rem);
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+      scroll-margin-top: .65rem;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: #fbf4e6;
+      font-family: "바탕", AppleMyungjo, Georgia, serif;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(1.05rem, 4.25cqw, 3.25rem); }
+    h2 { font-size: clamp(.95rem, 3.65cqw, 2.8rem); }
+    h3 { font-size: clamp(.72rem, 2.14cqw, 1.65rem); }
+    .period, .note, footer, dt { color: #c7d4e5; }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .9cqw 2cqw;
+      padding: 1.05cqw 0 1.35cqw;
+      border-block: 1px solid #64748b;
+    }
+
+    .summary-grid, .notice-grid {
+      display: grid;
+      flex: 1;
+      align-items: stretch;
+      gap: 2cqw;
+    }
+    .summary-grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+    .notice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .summary-aside, .notice {
+      min-width: 0;
+      padding: 1.4cqw 1.6cqw;
+      border: 1px solid #3d506a;
+      background: #17283f;
+    }
+    .summary-aside { display: grid; align-content: center; gap: 1.15cqw; }
+    .notice { display: flex; flex-direction: column; gap: .95cqw; }
+    .notice:only-child { grid-column: 1 / -1; }
+    .total { color: #f2d39a; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .total strong { font-size: 1.5em; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td { padding: .65cqw .42cqw; border-bottom: 1px solid #465871; }
+    thead th { color: #f2d39a; }
+    th:first-child { padding-left: 0; }
+    .number { text-align: right; }
+    .summary-table tbody th a { color: inherit; }
+    .review-table { table-layout: fixed; }
+    .review-table :is(th, td) { vertical-align: top; }
+    .review-category { width: 12%; }
+    .review-score { width: 13%; }
+
+    .notice dl {
+      display: grid;
+      grid-template-columns: fit-content(36%) minmax(0, 1fr);
+      gap: .32cqw .9cqw;
+      margin: 0;
+    }
+    dd { min-width: 0; margin: 0; }
+    .source-links { display: flex; flex-wrap: wrap; gap: .25cqw 1cqw; }
+    .notice .source-links { margin-top: auto; }
+    .report-page footer {
+      margin-top: auto;
+      padding-top: .8cqw;
+      border-top: 1px solid #465871;
+      font-size: .9em;
+    }
+
+    @media screen and (max-width: 650px) {
+      .report-page { gap: 1.35cqw; padding: 2.6cqw 3cqw 2.35cqw; line-height: 1.38; }
+      .masthead { padding-block: .8cqw; }
+      .summary-aside, .notice { gap: .7cqw; padding: 1.15cqw; }
+      th, td { padding-block: .48cqw; }
+    }
+
+    @media screen and (max-width: 479px) {
+      .report-page { aspect-ratio: auto; gap: .7rem; padding: .85rem; font-size: .8rem; }
+      .masthead { flex-direction: column; gap: .25rem; padding-block: .5rem; }
+      h1 { font-size: 1.45rem; }
+      h2 { font-size: 1.3rem; }
+      h3 { font-size: 1rem; }
+      .summary-grid, .notice-grid { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+      .summary-aside, .notice { gap: .45rem; padding: .65rem; }
+      th, td { padding-block: .35rem; }
+      .review-category { width: 15%; }
+      .review-score { width: 19%; }
+    }
+
+    @page { size: 256mm 144mm; margin: 0; }
+    @media print {
+      :root { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .report { display: block; width: 256mm; margin: 0; }
+      .report-page {
+        width: 256mm;
+        height: 144mm;
+        font-size: 10pt;
+        break-after: page;
+        break-inside: avoid;
+      }
+      .report-page:last-child { break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="report">
+    <section class="report-page" id="summary" aria-labelledby="report-title">
+      <header class="masthead">
+        <h1 id="report-title">운용사 선정 동향</h1>
+        <p class="period">{{조회기간}} · 한국시간</p>
+      </header>
+      <div class="summary-grid">
+        <table class="summary-table" aria-label="자산군별 공고와 정원 공개 현황">
+          <thead>
+            <tr>
+              <th scope="col">자산군</th>
+              <th scope="col" class="number">공고 수</th>
+              <th scope="col" class="number">공개 정원</th>
+              <th scope="col" class="number">공개 상한</th>
+              <th scope="col" class="number">정원 미공개 공고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">국내주식</th><td class="number">{{국내주식공고}}</td><td class="number">{{국내주식공개정원}}</td><td class="number">{{국내주식공개상한}}</td><td class="number">{{국내주식정원미공개공고}}</td></tr>
+            <tr><th scope="row">해외주식</th><td class="number">{{해외주식공고}}</td><td class="number">{{해외주식공개정원}}</td><td class="number">{{해외주식공개상한}}</td><td class="number">{{해외주식정원미공개공고}}</td></tr>
+            <tr><th scope="row">국내채권</th><td class="number">{{국내채권공고}}</td><td class="number">{{국내채권공개정원}}</td><td class="number">{{국내채권공개상한}}</td><td class="number">{{국내채권정원미공개공고}}</td></tr>
+            <tr><th scope="row">해외채권</th><td class="number">{{해외채권공고}}</td><td class="number">{{해외채권공개정원}}</td><td class="number">{{해외채권공개상한}}</td><td class="number">{{해외채권정원미공개공고}}</td></tr>
+            <tr><th scope="row">혼합형</th><td class="number">{{혼합형공고}}</td><td class="number">{{혼합형공개정원}}</td><td class="number">{{혼합형공개상한}}</td><td class="number">{{혼합형정원미공개공고}}</td></tr>
+          </tbody>
+        </table>
+        <div class="summary-aside">
+          <p class="total">전체 고유 공고 <strong>{{전체공고수}}</strong></p>
+          <p>{{주요동향}}</p>
+          <p class="note">{{집계기준과조회제한}}</p>
+        </div>
+      </div>
+      <footer class="source-links">
+        <a href="https://www.kofia.or.kr/brd/m_212/list.do">금융투자협회 안내사항</a>
+        <a href="#review">검토 근거</a>
+      </footer>
+    </section>
+
+    <!-- 공고가 있는 자산군 행을 해당 상세 페이지에 연결한다. 상세 페이지를 필요에 따라 복제하고
+         페이지 id와 제목 id를 각각 다르게 지정한다. 공고가 없으면 상세 페이지를 제거한다. -->
+    <section class="report-page" id="detail-1" aria-labelledby="detail-title-1">
+      <header class="masthead">
+        <h2 id="detail-title-1">{{유사유형명}}</h2>
+        <p class="period">{{자산군}} · {{조회기간}}</p>
+      </header>
+      <p class="note">{{분류근거}}</p>
+      <div class="notice-grid">
+        <article class="notice">
+          <h3>{{공고기관}}</h3>
+          <dl>
+            <dt>공고일</dt><dd>{{공고일}}</dd>
+            <dt>제출기한</dt><dd>{{제출기한}}</dd>
+            <dt>선정 유형</dt><dd>{{공고원문유형}}</dd>
+            <dt>선정 예정 수</dt><dd>{{선정예정수}}</dd>
+            <dt>펀드평가사</dt><dd>{{펀드평가사}}</dd>
+          </dl>
+          <p class="source-links"><a href="{{게시물상세링크}}">금융투자협회 원문 공고</a>{{첨부출처링크}}</p>
+        </article>
+      </div>
+      <footer class="source-links"><a href="#summary">요약</a><a href="#review">검토 근거</a></footer>
+    </section>
+
+    <section class="report-page" id="review" aria-labelledby="review-title">
+      <header class="masthead">
+        <h2 id="review-title">검토 근거</h2>
+        <p class="period">{{조회기간}}</p>
+      </header>
+      <p class="total">{{검토총점}}/10 · {{검토판정}}</p>
+      <table class="review-table" aria-label="항목별 검토 점수와 근거">
+        <colgroup><col class="review-category"><col class="review-score"><col></colgroup>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">점수</th><th scope="col">확인 근거와 감점 사유</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">분류</th><td>{{분류점수}}/4</td><td>{{분류검토근거}}</td></tr>
+          <tr><th scope="row">원문</th><td>{{원문점수}}/3</td><td>{{원문검토근거}}</td></tr>
+          <tr><th scope="row">집계</th><td>{{집계점수}}/2</td><td>{{집계검토근거}}</td></tr>
+          <tr><th scope="row">서식</th><td>{{서식점수}}/1</td><td>{{서식검토근거}}</td></tr>
+        </tbody>
+      </table>
+      <footer class="source-links"><a href="#summary">요약</a></footer>
+    </section>
+  </main>
+</body>
+</html>
